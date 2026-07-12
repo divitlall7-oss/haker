@@ -1,0 +1,51 @@
+# wifi_sensing_parser.py
+# Wi-Fi Sensing: CSI Data Parser Template
+# 
+# This script demonstrates the basic structure for parsing Channel State Information (CSI) 
+# data typically collected from compatible Wi-Fi hardware (like ESP32 or specialized routers).
+#
+# Note: Wi-Fi sensing detects physical presence and movement based on radio frequency 
+# signal changes. It cannot be used to monitor, intercept data, or view screen activity on a phone.
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+def parse_csi_data(file_path):
+    """
+    Placeholder function to parse CSI data from a log file.
+    """
+    print(f"Loading CSI data from {file_path}...")
+    
+    # In a real scenario, you would read the binary or CSV data from your Wi-Fi hardware here.
+    # For demonstration, we will generate synthetic CSI amplitude data.
+    time_steps = np.linspace(0, 10, 100)
+    
+    # Simulating a baseline signal with a disturbance (e.g., someone walking into the room)
+    csi_amplitude = np.sin(time_steps) + np.random.normal(0, 0.1, 100)
+    csi_amplitude[40:60] += 2.0  # Artificial spike to simulate motion
+    
+    return time_steps, csi_amplitude
+
+def plot_csi(time, amplitude):
+    """
+    Plots the CSI amplitude over time to visualize disturbances.
+    """
+    plt.figure(figsize=(10, 5))
+    plt.plot(time, amplitude, label="CSI Amplitude")
+    plt.title("Wi-Fi Sensing: Channel State Information (CSI) Variations")
+    plt.xlabel("Time (seconds)")
+    plt.ylabel("Amplitude")
+    
+    # Highlighting the section where motion was detected
+    plt.axvspan(4.0, 6.0, color='red', alpha=0.3, label='Motion Detected')
+    
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+
+if __name__ == "__main__":
+    # Example execution
+    data_file = "sample_csi_log.dat"
+    time_data, amp_data = parse_csi_data(data_file)
+    print("Data loaded. Visualizing signal disturbances...")
+    plot_csi(time_data, amp_data)
